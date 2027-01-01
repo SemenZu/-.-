@@ -85,10 +85,12 @@
   leaf.addEventListener('click', function (ev) { ev.stopPropagation(); open('forehead'); });
   function stick() {
     const ilya = document.querySelector('.char[data-id="ilya"]');
-    if (!ilya || closed.has('forehead')) { leaf.remove(); return; }
+    const ch9 = /Глава 9(?!\d)/.test(document.getElementById('hud-chapter').textContent);
+    if (!ilya || !ch9 || closed.has('forehead')) { leaf.remove(); return; }
     if (leaf.parentNode !== ilya) ilya.appendChild(leaf);
   }
   new MutationObserver(stick).observe(document.getElementById('chars-layer'), { childList: true });
+  new MutationObserver(stick).observe(document.getElementById('hud-chapter'), { childList: true, characterData: true, subtree: true });
   document.getElementById('btn-start').addEventListener('click', function () { closed.clear(); });
 
   spot.addEventListener('click', function (ev) {

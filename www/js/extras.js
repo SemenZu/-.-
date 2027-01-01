@@ -144,7 +144,7 @@
       b.style.top = Math.random() * 100 + '%';
       b.style.transform = 'translate(-' + b.style.left + ',-' + b.style.top + ')';
       // чем дальше, тем меньше времени на реакцию
-      const item = { node: b, price: buy[1], life: 0.9 + left / 60 };
+      const item = { node: b, price: buy[1], life: 0.8 };
       b.addEventListener('pointerdown', function (ev) {
         ev.stopPropagation();
         click();
